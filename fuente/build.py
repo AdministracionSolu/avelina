@@ -320,7 +320,7 @@ def pagina(l, clave, titulo, cuerpo, ruta_es=None, ruta_en=None, ld=""):
 <a class="idioma" href="/{alt}" hreflang="{otro}" lang="{otro}" aria-label="{t['otra_nombre']}">{bi(t['otra'])}</a></header>
 <main>{cuerpo}</main>
 <footer><div class="ancho"><img src="/img/marca/avelina-hilo.webp" alt="" width="1375" height="324" loading="lazy"><p>{bi(t['frase'])}</p>
-<nav>{"".join(f'<a href="{h}" target="_blank" rel="noopener">{bi(n)}</a>' for n,u,h,i in REDES)}</nav>{puertas.pie()}<small>© 2026 Avelina Martinet Molina · <a href="{url(l,'privacidad')}">{t['priv_t']}</a></small></div></footer>
+<nav>{"".join(f'<a href="{h}" target="_blank" rel="noopener">{bi(n)}</a>' for n,u,h,i in REDES)}</nav>{puertas.pie()}<small>© 2026 Avelina Martinet Molina · {"Fundadora de" if l == "es" else "Founder of"} <a href="https://pilsi.art/">Pilsi</a> · <a href="{url(l,'privacidad')}">{t['priv_t']}</a></small></div></footer>
 <a class="companera" href="{url(l,'contacto')}#cartas" aria-label="{t['ave_t']}" title="{t['ave_t']}"><img src="/img/estampas/golondrina-carta.webp" alt="" width="600" height="456"></a>
 </body></html>
 '''
