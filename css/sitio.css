@@ -290,3 +290,25 @@ footer img{width:190px}
 .puerta>span:last-child{margin-top:.25rem;font-style:italic;opacity:.85}
 .puerta-timbre{position:absolute;top:12px;right:12px;width:44px;height:52px;background:center/100% 100%;transform:rotate(3deg)}
 .puerta-sello{position:absolute;top:22px;right:40px;width:58px;height:58px;background:center/contain no-repeat;opacity:.55;transform:rotate(-12deg)}
+/* === rediseño dic-2026: el mismo mundo cálido de avelina.css para guías, canciones, afinadores y libreta === */
+:root{--noche:#1c356d;--azul:#5b201d;--mar:#5b201d;--hondo:#2b100c}
+body{background:#2b100c;color:#fff7e0}
+.lienzo,.lienzo.primera:not(.mar,.cielo),.lienzo.cielo{background:linear-gradient(90deg,#2b100ce6 25%,#5b201d66),#2b100c url(/img/real/mezclilla.webp) 50% 35%/cover;text-shadow:none}
+.t-herramienta .lienzo.primera,.t-indice .lienzo.primera{background-image:linear-gradient(90deg,#2b100cd9 25%,#5b201d4d),url(/img/real/sonrisa.webp)}
+.t-artista .lienzo.primera,.t-carta .lienzo.primera{background-image:linear-gradient(90deg,#2b100ce0 25%,#5b201d4d),url(/img/real/botas.webp)}
+.lienzo.mar{background:linear-gradient(#2b100c80,#2b100c99),#2b100c url(/img/real/camina.webp) center/cover}
+.lienzo .biro,footer .biro{filter:none}
+.barra{padding:22px clamp(20px,4vw,56px)}.logo img{filter:brightness(0) invert(96%) sepia(12%) saturate(500%) hue-rotate(340deg);width:150px}.barra nav a{text-shadow:none}.barra nav a:hover,.barra nav a[aria-current]{text-decoration:underline 1px}
+.menu nav{background:#fff7e0;color:#5b201d;border:0;border-radius:0}
+.papel{color:#5b201d}.papel h2,.papel h3,.f-hermana b{color:#1c356d}.papel::before,.papel::after{display:none}
+.boton,.f-texto .f-venta a.boton{background:#8e2420;border-color:#8e2420;color:#fff7e0;border-radius:3px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.15rem;padding:.8rem 1.3rem}.boton:hover,.boton-luz:hover{background:#6e1a17;border-color:#6e1a17;color:#fff7e0;transform:none}.boton-claro{background:none;color:#8e2420}
+.cartas{background:#fdf0d8 url(/img/real/papel.webp) center/cover;background-blend-mode:multiply;-webkit-mask:none;mask:none;margin-block:0;padding-block:clamp(70px,9vw,130px);color:#5b201d}.cartas h2,.sobre label{color:#1c356d}
+.sobre{background:none;border:0;border-image:none;box-shadow:none;transform:none;padding:0}.sobre::after,.sobre .timbre,.sobre .matasellos,.companera,.estampilla,.f-timbre,.puerta-timbre,.puerta-sello,.hoja::before,.carta::after,footer .ancho::before,.vuelo,.f-espera .pg-timbre{display:none}
+.sobre.enviado{transform:none}.renglon{margin-right:0}.sobre label{padding-right:0}
+.postal,.f-hermana,.f-carta,.f-carta:nth-of-type(even),.puerta,.puerta:nth-child(odd),.puerta:nth-child(3n),.f-hermana:nth-child(odd){transform:none}
+.postal{background:#fdf0d8 url(/img/real/papel.webp) center/cover;background-blend-mode:multiply}.postal-dorso,.f-cover .postal-dorso{padding-top:8px;justify-content:center;min-height:0}.f-espera{background:none}
+.f-hermana,.puerta,.pg-vista,.cuerda{background:#fbe9c6}.f-hermana:hover,.puerta:hover{transform:none;background:#ffedb7}.f-postales .f-hermana{padding-right:1.1rem;min-height:0}
+.f-tabla th{background:#8e24201c}.f-tabla tr:nth-child(even) td{background:#8e24200d}
+footer{background:linear-gradient(#5b201de0,#2b100cf2),url(/img/real/campo.webp) center 70%/cover;text-align:left}footer .ancho>img{display:none}footer nav,.pie-puertas{justify-content:flex-start;flex-wrap:wrap;margin-inline:0}footer p{font-size:2.6rem;color:#fff7e0}
+/* fijas.css se carga después: aquí se le gana */
+body .f-timbre,body .f-espera .pg-timbre{display:none!important}body .f-hermanas .f-hermana,body .f-texto .f-carta{transform:none}body .f-hermanas .f-hermana,body .cuerda,body .pg-vista{background:#fbe9c6}body .f-hermanas .f-hermana:hover{background:#ffedb7}body .cuerda.activa{background:#8e2420}body .f-postales .f-hermana{padding-right:1.1rem;min-height:0}body .f-cover .postal-dorso{padding-top:14px}body .f-tabla th{background:#8e24201c}body .f-tabla tr:nth-child(even) td{background:#8e24200d}

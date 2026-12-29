@@ -22,8 +22,8 @@ CARTAS_DESTINO = re.search(r'CARTAS_DESTINO = "([^"]+)"', _b).group(1)
 CARTAS_LLAVE = re.search(r'CARTAS_LLAVE = "([^"]+)"', _b).group(1)
 YT = "https://www.youtube.com/@AvelinaMartinetMolina"
 REDES = [("Instagram", "https://www.instagram.com/avelinaa.mar/"), ("TikTok", "https://www.tiktok.com/@avelinamm7"), ("YouTube", YT)]
-NAV = [("/musica/", "Música"), ("/videos/", "Videos"), ("/diario/", "Diario"), ("/album/", "Álbum"), ("/quien-soy/", "Quién soy"), ("/contacto/", "Contacto")]
-RUTAS_SITIO = {"/", "/musica/", "/videos/", "/diario/", "/album/", "/quien-soy/", "/contacto/", "/privacidad/", "/contacto/#cartas"}
+NAV = [("/musica/", "Música"), ("/videos/", "Video/Diario"), ("/album/", "Fotos"), ("/quien-soy/", "Quién soy"), ("/contacto/", "Contacto")]
+RUTAS_SITIO = {"/", "/musica/", "/videos/", "/album/", "/quien-soy/", "/contacto/", "/privacidad/", "/contacto/#cartas"}
 PALABRAS = json.load(open(os.path.join(RAIZ, "fuente/palabras.json"), encoding="utf-8"))
 sys.path.insert(0, os.path.join(RAIZ, "fuente"))
 import puertas

@@ -47,3 +47,10 @@ Si quieres pasar a un framework (Astro, Next, Vite), se puede: se agrega el paso
 (QR, flyers, logos, dominio, tu sitio, cobros…). Cierran con «Pide una demo», que llega a pilsi.art/admin → Demos
 marcada «avelina.com.mx». Reglas en `fuente/paginas-web/CONTRATO.md`; una página = `fuente/paginas-web/paginas/<id>.json`.
 `python3 fuente/publicar.py` ya las regenera al final, así que no hay paso extra.
+
+## Créditos de imágenes
+- Mar: Gustave Le Gray, "Mediterranean Sea - Sète" (1857), The Met, dominio público.
+- Noche: Parque Nacional Shenandoah (NPS), dominio público.
+- Sobre: reverso de un sobre de 1982, escaneo de dominio público, teñido de rojo.
+- Estambre: foto de V. Ivantsov (Pexels).
+- Paloma, cartita y estrellas: piezas de Avelina.

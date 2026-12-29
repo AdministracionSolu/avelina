@@ -186,6 +186,72 @@ ESTAMPAS = [("country-girl", campo, "2026"), ("improvisando", guitarra, "2026"),
             ("me-encantaaaa", notas, "2025"), ("estrellas-y-mar", noche_mar, "2025"), ("renunciacion", adios, "2025"), ("eso-y-mas", bandada, "2025"),
             ("avisame", carta, ""), ("diario", pluma, ""), ("pared", postales, "")]
 
+# ---------- canciones de noviembre y diciembre de 2026
+def malabares():
+    a, da = lienzo(); b, db = lienzo(); arco = [(400 + 270 * math.cos(t), 560 + 400 * math.sin(t)) for t in np.linspace(math.pi, math.tau, 60)]
+    for i in range(0, 60, 3): disco(da, *arco[i], 4)
+    for i, r in [(4, 46), (15, 54), (26, 60), (37, 56), (47, 50), (56, 44)]:
+        x, y = arco[i]; disco(da, x, y, r + 12, 0); h, dh = lienzo(); disco(dh, x, y, r)
+        if i in (15, 47): estrella(db, x, y, r + 8, 255, .2)
+        elif i in (4, 37): db.bitmap((0, 0), h, fill=255)
+        else: a.paste(255, (0, 0), rayado(h, 7, .8, .6)); da.ellipse([*P(x - r, y - r), *P(x + r, y + r)], outline=255, width=4 * K)
+    pega(a, ave(1, 250, 6), 400, 590)
+    for k in range(3): linea(db, ola(690 + k * 24, 7, 170, k * 50), 4)
+    return [(a, AZUL), (b, ROJO)]
+def vela():
+    a, da = lienzo(); b, db = lienzo(); c, dc = lienzo(); poli(dc, [(338, 400), (462, 392), (462, 690), (338, 690)]); b.paste(255, (0, 0), rayado(c, 7, 0, .66))
+    linea(db, [(338, 400), (338, 690)], 5); linea(db, [(462, 392), (462, 690)], 5)
+    for x, y in [(338, 470), (366, 440), (430, 500), (462, 450)]: linea(db, [(x, 396), (x, y)], 13); disco(db, x, y, 9)
+    da.ellipse([*P(230, 660), *P(570, 730)], outline=255, width=5 * K); linea(da, ola(716, 3, 200, 0, 250, 550), 4)
+    linea(da, [(400, 396), (402, 352)], 5)
+    ll = lambda e_: [(400 + e_ * 46 * math.sin(t) * (1 - math.cos(t)) * .72, 270 - e_ * 96 * math.cos(t) + (1 - e_) * 30) for t in np.linspace(0, math.tau, 80)]
+    poli(db, ll(1)); poli(db, ll(.45), 0)
+    for i in range(17):
+        t = math.pi * (1.02 + i / 16 * .96); r0, r1 = 150, 196 + (i % 2) * 34; linea(da, [(400 + r0 * math.cos(t), 290 + r0 * math.sin(t)), (400 + r1 * math.cos(t), 290 + r1 * math.sin(t))], 4)
+    for x, y, r, g in [(130, 330, 30, .2), (670, 350, 36, -.2), (180, 520, 22, .5), (630, 540, 24, .1)]: estrella(da, x, y, r, 255, g)
+    return [(a, AZUL), (b, ROJO)]
+def dos_aves():
+    a, da = lienzo(); b, db = lienzo(); p = [(210 + i * 4, 330 + 150 * math.sin(i / 95 * math.pi) + 10 * math.sin(i / 7)) for i in range(96)]; linea(db, p, 5)
+    pega(a, ave(1, 270, 10), 200, 270); pega(a, ave(1, 270, -10, True), 600, 270)
+    cx, cy = 400, 520; poli(db, [(cx + 5.2 * 16 * math.sin(t)**3, cy - 5.2 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in np.linspace(0, math.tau, 120)])
+    for k in range(4): linea(da, ola(650 + k * 28, 9 + k, 190, k * 60), 4)
+    return [(a, AZUL), (b, ROJO)]
+def luna():
+    a, da = lienzo(); poli(da, [(IZQ, ARRIBA), (DER, ARRIBA), (DER, ABAJO), (IZQ, ABAJO)]); disco(da, 400, 340, 190, 0)
+    s, ds = lienzo(); disco(ds, 400, 340, 184); t, dt = lienzo(); disco(dt, 310, 320, 190); m = np.asarray(s, int) - np.asarray(t, int); o = Image.fromarray(np.clip(m, 0, 255).astype("uint8")); a.paste(255, (0, 0), rayado(o, 7, .7, .7))
+    for x, y, r in [(350, 260, 20), (300, 370, 28), (400, 430, 16), (270, 290, 12)]: da.ellipse([*P(x - r, y - r), *P(x + r, y + r)], outline=255, width=3 * K)
+    rr = random.Random(12)
+    for x, y, r in [(120, 150, 26), (680, 140, 32), (640, 260, 14), (130, 420, 18), (690, 440, 24), (180, 560, 14), (560, 100, 14)]: estrella(da, x, y, r, 0, rr.uniform(-.4, .4))
+    for k in range(5): linea(da, ola(610 + k * 32, 9 + k * 2, 170 + k * 26, k * 60), 4.5, 0)
+    return [(a, AZUL)]
+def baul():
+    a, da = lienzo(); b, db = lienzo(); c, dc = lienzo(); poli(dc, [(170, 480), (630, 480), (610, 720), (190, 720)]); b.paste(255, (0, 0), rayado(c, 8, 1.57, .62))
+    linea(db, [(170, 480), (630, 480), (610, 720), (190, 720), (170, 480)], 7)
+    tapa = [(170, 470), (200, 330), (600, 330), (630, 470)]; t, dt = lienzo(); poli(dt, tapa); b.paste(255, (0, 0), rayado(t, 8, 0, .34)); linea(db, tapa + tapa[:1], 7)
+    for x in (260, 540): poli(db, [(x - 16, 480), (x + 16, 480), (x + 14, 720), (x - 14, 720)])
+    poli(da, [(362, 456), (438, 456), (438, 540), (362, 540)]); disco(da, 400, 490, 13, 0); poli(da, [(394, 494), (406, 494), (410, 524), (390, 524)], 0)
+    rr = random.Random(7)
+    for x, y, r in [(400, 230, 50), (290, 250, 26), (510, 210, 30), (220, 160, 20), (600, 130, 24), (390, 110, 22)]: estrella(da, x, y, r, 255, rr.uniform(-.4, .4))
+    pega(a, ave(2, 150, 8), 660, 260)
+    return [(b, ROJO), (a, AZUL)]
+def ventana():
+    a, da = lienzo(); b, db = lienzo(); poli(da, [(220, 120), (580, 120), (580, 620), (220, 620)]); disco(da, 480, 240, 62, 0); disco(da, 452, 226, 54)
+    rr = random.Random(3)
+    for x, y, r in [(290, 190, 24), (330, 320, 14), (500, 420, 26), (290, 470, 20), (450, 540, 15), (540, 330, 12)]: estrella(da, x, y, r, 0, rr.uniform(-.4, .4))
+    poli(da, [(392, 120), (408, 120), (408, 620), (392, 620)], 0); poli(da, [(220, 362), (580, 362), (580, 378), (220, 378)], 0); linea(da, [(200, 100), (600, 100), (600, 640), (200, 640), (200, 100)], 8)
+    for s in (-1, 1):
+        q, dq = lienzo(); x = 400 + s * 200; poli(dq, [(x + s * 90, 80), (x - s * 90, 80)] + [(x - s * (90 - 100 * (i / 20)**1.6), 80 + i * 30) for i in range(21)] + [(x + s * 90, 700)])
+        a.paste(0, (0, 0), q); b.paste(255, (0, 0), rayado(q, 13, .06 * s, .5))
+    linea(db, [(90, 80), (710, 80)], 10); linea(da, [(170, 660), (630, 660)], 10)
+    return [(a, AZUL), (b, ROJO)]
+def veintinueve():
+    a, da = lienzo(); poli(da, [(IZQ, ARRIBA), (DER, ARRIBA), (DER, ABAJO), (IZQ, ABAJO)]); m, dm = lienzo()
+    for k in range(17): linea(dm, ola(170 + k * 36, 8 + (k % 3) * 3, 150 + (k % 4) * 34, k * 47), 3)
+    for i, t, g, x, y, e_ in [(1, 330, 12, 290, 300, False), (0, 250, -8, 560, 500, True), (3, 150, 4, 600, 210, False)]:
+        g_ = ave(i, t, g, e_); h, _ = lienzo(); pega(h, g_, x, y); m.paste(0, (0, 0), h.filter(ImageFilter.MaxFilter(21))); a.paste(0, (0, 0), h)
+    a.paste(0, (0, 0), m); return [(a, AZUL)]
+NUEVAS = [("malabares", malabares, "2026"), ("cada-vela", vela, "2026"), ("usted", dos_aves, "2026"), ("otro-lado-luna", luna, "2026"), ("si", baul, "2026"), ("antes-de-dormir", ventana, "2026"), ("veintinueve", veintinueve, "2026")]
+
 # ---------- sellos de cera, con relieve de verdad
 def sello(nombre, motivo, rampa, semilla, N=720):
     Y, X = np.mgrid[0:N, 0:N].astype(float); cx = cy = N / 2; dx, dy = X - cx, Y - cy; R = np.hypot(dx, dy); T = np.arctan2(dy, dx); r0 = N * .4
@@ -323,6 +389,8 @@ def marco_flores():
 RAMPA_VINO = [(0, "#2a0605"), (.35, "#5f1313"), (.6, "#8c2020"), (.85, "#b34a3f"), (1, "#e09a86")]
 RAMPA_ORO = [(0, "#4a3214"), (.35, "#8a6530"), (.6, "#b98f4e"), (.85, "#dcb978"), (1, "#f6e6b8")]
 RAMPA_AZUL = [(0, "#0b1a3d"), (.35, "#1c356d"), (.6, "#2c5088"), (.85, "#5d84b4"), (1, "#c6d8ea")]
-if __name__ == "__main__":
-    for n, f, a in ESTAMPAS: estampa(n, f(), a, sum(map(ord, n)))
+if __name__ == "__main__" and "--nuevas" in sys.argv:
+    for n, f, a in NUEVAS: estampa(n, f(), a, sum(map(ord, n)))
+elif __name__ == "__main__":
+    for n, f, a in ESTAMPAS + NUEVAS: estampa(n, f(), a, sum(map(ord, n)))
     sello("sello-vino", m_ave, RAMPA_VINO, 3); sello("sello-oro", m_sol, RAMPA_ORO, 8); sello("sello-azul", m_mar, RAMPA_AZUL, 13); vuelo(); mensajera(); marco_flores()
