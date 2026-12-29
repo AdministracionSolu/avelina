@@ -1,3 +1,5 @@
 fuente/fijas/_vista/
 __pycache__/
 fuente/diarias/.llave-temporal.pem
+.cf/
+.wrangler/

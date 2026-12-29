@@ -1,0 +1,8 @@
+{
+  // avelina.com.mx en Cloudflare (cuenta 3). La ruta del dominio se agrega al mudarlo.
+  "name": "avelina",
+  "main": "entrada.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "../.cf", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" }
+}
