@@ -1,6 +1,6 @@
 # avelina.com.mx
 
-Sitio de Avelina. Se publica solo en Cloudflare: todo lo que llegue a la rama `main` sale en https://avelina.com.mx en 1 o 2 minutos (lo sube `.github/workflows/netlify.yml`).
+Sitio de Avelina. Se publica solo en Cloudflare: todo lo que llegue a la rama `main` sale en https://avelina.com.mx en 1 o 2 minutos (lo sube `.github/workflows/cloudflare.yml`).
 
 ## Cómo editar
 El sitio se genera con `fuente/build.py` (Python, sin dependencias). No edites a mano los `index.html`: se sobrescriben.
@@ -28,18 +28,16 @@ El sitio se genera con `fuente/build.py` (Python, sin dependencias). No edites a
 - **Para regenerar todo:** `python3 fuente/publicar.py` (fijas, diarias y sitio, en orden). Para avisar a buscadores: `python3 fuente/indexnow.py <URL>…`.
 
 ## No borrar
-- `.github/workflows/netlify.yml`: es lo que publica el sitio. Sin él, los cambios no salen.
+- `.github/workflows/cloudflare.yml`: es lo que publica el sitio. Sin él, los cambios no salen.
 
 ## Dónde está cada cosa
 - **Código:** este repo, rama `main`.
-- **Publicación:** Cloudflare, sitio `avelina-produccion` (cuenta de Diego).
-- **Dominio y DNS:** registrado en WordPress.com, en la cuenta de Diego. Apunta a Cloudflare con:
-  - `A @` → 75.2.60.5
-  - `CNAME www` → avelina-produccion.netlify.app
+- **Publicación:** Cloudflare, worker `avelina` (cuenta diego322rosales@gmail.com).
+- **Dominio y DNS:** registrado en WordPress.com, en la cuenta de Diego. Los servidores de nombre son los de Cloudflare y ahí se editan los registros.
   Cualquier cambio de DNS (correo con el dominio, etc.) se lo pides a Diego.
 - No hay claves ni contraseñas: no hacen falta. Con ser colaboradora del repo basta para editar y publicar.
 
-Si quieres pasar a un framework (Astro, Next, Vite), se puede: se agrega el paso de build en `.github/workflows/netlify.yml` y se publica la carpeta que genere.
+Si quieres pasar a un framework (Astro, Next, Vite), se puede: se agrega el paso de build en `.github/workflows/cloudflare.yml` y se publica la carpeta que genere.
 
 ## Páginas para artistas (desde el 24-nov-2026)
 
